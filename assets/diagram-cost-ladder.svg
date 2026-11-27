@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="236" viewBox="0 0 560 236" role="img" font-family="Instrument Sans,Arial,sans-serif">
+<title>Error-cost ladder. Step 1, a small slip in a draft: may help. Step 2, a wrong fact people rely on: help, with close checking. Step 3, harm to a person or money: do not delegate.</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 6 4 1 7" fill="none" stroke="#8FA0FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="558" height="234" rx="16" fill="#0E1A4F" stroke="#2A3A8A"/>
+<text x="20" y="28" fill="#B8C4FF" font-size="12" font-weight="700" letter-spacing="1.5">ERROR-COST LADDER</text>
+<g fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<rect x="20" y="42" width="440" height="54" rx="12" fill="rgba(243,171,49,0.08)" stroke="#F3AB31"/>
+<rect x="20" y="104" width="440" height="54" rx="12" fill="rgba(91,118,255,0.14)" stroke="#5B76FF"/>
+<rect x="20" y="166" width="440" height="54" rx="12" fill="rgba(91,118,255,0.08)" stroke="#5B76FF"/>
+<line x1="505" y1="214" x2="505" y2="46" stroke="#8FA0FF" marker-end="url(#a)"/>
+</g>
+<g fill="#F6F4EF" font-size="15" font-weight="700">
+<text x="36" y="66">Step 3 · Harm to a person or money</text>
+<text x="36" y="128">Step 2 · A wrong fact people rely on</text>
+<text x="36" y="190">Step 1 · A small slip in a draft</text></g>
+<g fill="#AEB6D4" font-size="13">
+<text x="36" y="85">Do not delegate. A real person decides.</text>
+<text x="36" y="147">Help, with close checking.</text>
+<text x="36" y="209">May help. You see it and fix it.</text></g>
+<text x="520" y="132" fill="#AEB6D4" font-size="12" transform="rotate(90 520 132)" text-anchor="middle">higher cost</text>
+</svg>

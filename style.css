@@ -1,0 +1,494 @@
+/* ==========================================================================
+   Swift AI Academy — module frame base (from handoff/tokens.css + screens/dark)
+   Paste at the TOP of each activity's style.css. Site-specific rules follow.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --font:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* spacing (8px base) */
+  --sp-1:8px;--sp-2:12px;--sp-3:16px;--sp-4:24px;--sp-5:32px;--sp-6:40px;--sp-7:64px;
+
+  /* surfaces */
+  --bg-0:#080D24; --bg-1:#0E1A4F; --bg-2:#0B1440;
+  --glass:rgba(255,255,255,0.035);
+  --glass-2:rgba(255,255,255,0.05);
+  --glass-3:rgba(255,255,255,0.08);
+  --line:rgba(255,255,255,0.10);
+  --line-2:rgba(255,255,255,0.14);
+  --line-soft:rgba(255,255,255,0.08);
+
+  /* text */
+  --ivory:#F6F4EF;        /* headings */
+  --text:#DCE1F2;         /* body copy */
+  --text-2:#D5DAEE;       /* option / input text */
+  --muted:#AEB6D4;        /* secondary */
+  --dim:#7C86AE;          /* captions, help, meta */
+  --faint:#5C6690;        /* footer meta, disabled */
+
+  /* brand */
+  --amber:#F3AB31; --amber-2:#FFC168; --amber-ink:#241300;
+  --amber-tint:rgba(243,171,49,0.08); --amber-line:rgba(243,171,49,0.22);
+  --blue:#5B76FF; --blue-light:#8FA0FF; --blue-pale:#B8C4FF;
+  --blue-tint:rgba(91,118,255,0.12); --blue-tint-2:rgba(91,118,255,0.16);
+  --blue-line:rgba(91,118,255,0.35); --blue-line-2:rgba(91,118,255,0.5);
+
+  /* feedback (dark-theme tonal) */
+  --ok:#4FE0A8; --ok-pale:#6EE7B7; --ok-tint:rgba(79,224,168,0.10); --ok-line:rgba(79,224,168,0.40);
+  --warn:#FFC168; --warn-tint:rgba(243,171,49,0.10); --warn-line:rgba(243,171,49,0.35);
+  --bad:#FF8A80; --bad-tint:rgba(255,107,107,0.10); --bad-line:rgba(255,107,107,0.40);
+
+  --radius-card:20px; --radius-field:10px; --radius-pill:999px;
+  --shadow-amber:0 8px 24px rgba(243,171,49,0.30);
+  --shadow-modal:0 40px 90px rgba(0,0,0,0.5);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font-family:var(--font);font-size:15px;line-height:1.6;color:var(--text);
+  background:linear-gradient(150deg,var(--bg-0) 0%,var(--bg-1) 52%,var(--bg-2) 100%) fixed;
+  background-color:var(--bg-0);
+  -webkit-font-smoothing:antialiased;
+}
+/* ambient glow + grain, same recipe as the Reading/Prompt Card frames */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 88% 4%,rgba(60,89,246,0.22) 0%,rgba(60,89,246,0) 40%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);background-size:3px 3px;
+  mix-blend-mode:overlay;
+}
+body > *{position:relative;z-index:1}
+
+h1,h2,h3,h4{font-family:var(--font);color:var(--ivory);font-weight:700;margin:0;line-height:1.2}
+p{margin:0}
+a{color:var(--blue-light)}
+strong,b{color:var(--ivory);font-weight:600}
+::selection{background:rgba(91,118,255,0.35);color:#fff}
+
+/* ---------- header chrome (identical on every frame) ---------- */
+.saa-header{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);
+  padding:var(--sp-5) 0 var(--sp-4);
+}
+.saa-brand{display:flex;align-items:center;gap:var(--sp-2);text-decoration:none}
+.saa-brand img{width:20px;height:auto;display:block}
+.saa-brand span{font-size:11px;letter-spacing:.16em;color:#C6CDE6;font-weight:600;white-space:nowrap}
+.saa-header-actions{display:flex;align-items:center;gap:10px}
+.saa-icon-btn{
+  width:38px;height:38px;border-radius:50%;background:var(--glass-2);border:1px solid var(--line-2);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);padding:0;
+}
+.saa-icon-btn svg{width:15px;height:15px}
+.saa-ghost-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--radius-pill);
+  background:var(--glass-2);border:1px solid var(--line-2);color:var(--muted);
+  font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;
+}
+.saa-ghost-pill svg{width:13px;height:13px}
+
+/* ---------- eyebrow: amber hairline + tracked caps ---------- */
+.saa-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:600;
+}
+.saa-eyebrow::before{content:'';width:22px;height:1px;background:var(--amber);flex:0 0 auto}
+.saa-cap{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600}
+
+/* ---------- glass card ---------- */
+.saa-card{
+  background:var(--glass);border:1px solid var(--line);border-radius:var(--radius-card);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:var(--sp-5) var(--sp-6);
+}
+.saa-divider{height:1px;background:var(--line-soft);border:0;margin:0}
+
+/* ---------- buttons ---------- */
+/* PRIMARY = amber. ONE visible per screen, ever. */
+.saa-btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;min-height:44px;border:none;border-radius:var(--radius-pill);cursor:pointer;
+  background:linear-gradient(135deg,var(--amber-2),var(--amber));color:var(--amber-ink);
+  font-family:var(--font);font-size:14px;font-weight:700;box-shadow:var(--shadow-amber);
+}
+.saa-btn-primary:disabled,.saa-btn-primary[aria-disabled="true"]{opacity:.4;cursor:not-allowed;box-shadow:none}
+/* SECONDARY = glass */
+.saa-btn-secondary{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;min-height:44px;border-radius:var(--radius-pill);cursor:pointer;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);color:#DADEEE;
+  font-family:var(--font);font-size:13px;font-weight:600;
+}
+/* TEXT LINK button = blue */
+.saa-btn-link{background:none;border:none;padding:8px 4px;color:var(--blue-light);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--amber-2);outline-offset:2px;
+}
+
+/* ---------- chips / tabs ---------- */
+.saa-chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--blue-light);
+  background:var(--blue-tint);border:1px solid var(--blue-line);border-radius:var(--radius-pill);padding:8px 14px;
+  font-family:var(--font);cursor:pointer;
+}
+.saa-tabs{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:var(--radius-pill);padding:4px}
+.saa-tab{padding:8px 16px;border-radius:var(--radius-pill);color:var(--dim);font-size:12.5px;font-weight:600;background:none;border:none;cursor:pointer;font-family:var(--font)}
+.saa-tab.is-active,.saa-tab[aria-selected="true"]{background:var(--blue);color:#fff;font-weight:700}
+
+/* ---------- form fields ---------- */
+.saa-label{font-size:12.5px;font-weight:700;color:#EDEFF7}
+.saa-help{font-size:11.5px;color:#8089AC}
+.saa-input,input[type=text],input[type=email],input:not([type]),textarea,select{
+  width:100%;padding:11px 14px;border-radius:var(--radius-field);
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:var(--text-2);
+  font-family:var(--font);font-size:14px;line-height:1.5;
+}
+input::placeholder,textarea::placeholder{color:#5C6690}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-line-2);background:rgba(91,118,255,0.06);outline:none}
+
+/* ---------- option rows (quiz) ---------- */
+.saa-option{
+  width:100%;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;
+  padding:14px 18px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--line);
+  color:var(--text-2);font-family:var(--font);font-size:14.5px;
+}
+.saa-option.is-selected{background:rgba(243,171,49,0.10);border-color:var(--amber);color:var(--ivory);font-weight:600}
+
+/* ---------- callouts ---------- */
+.saa-callout{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-radius:12px;background:var(--amber-tint);border:1px solid var(--amber-line);color:var(--ivory);font-size:14px;line-height:1.55}
+.saa-callout-blue{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-radius:14px;background:rgba(91,118,255,0.08);border:1px solid rgba(91,118,255,0.28);color:var(--ivory)}
+
+/* ---------- numbered step marker ---------- */
+.saa-num{width:30px;height:30px;border-radius:50%;background:var(--blue-tint-2);border:1px solid var(--blue-line-2);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:13px;font-weight:800;color:var(--blue-pale)}
+
+/* ---------- progress bars (footer pattern) ---------- */
+.saa-dots{display:flex;align-items:center;gap:8px}
+.saa-dots > *{width:10px;height:3px;border-radius:2px;background:rgba(255,255,255,0.16)}
+.saa-dots > .is-done{background:var(--blue)}
+.saa-dots > .is-current{width:20px;background:var(--blue-pale);box-shadow:0 0 0 3px rgba(91,118,255,0.24)}
+
+@media (max-width:640px){
+  .saa-card{padding:var(--sp-4) var(--sp-3);border-radius:16px}
+  .saa-header{padding:var(--sp-3) 0}
+  .saa-brand span{font-size:10px}
+}
+
+/* ==========================================================================
+   Request Builder and Refinement Card — site rules (slide deck frame)
+   ========================================================================== */
+
+/* ---------- slide frame: fixed 100dvh column, nothing scrolls ---------- */
+html,body{height:100%;overflow:hidden}
+body{min-height:0;padding:0}
+.app{
+  height:100vh;height:100dvh;max-width:1040px;margin:0 auto;
+  padding:0 16px env(safe-area-inset-bottom);
+  display:flex;flex-direction:column;
+}
+.saa-header{flex:none;padding:14px 0 12px}
+.saa-icon-btn{width:34px;height:34px}
+.saa-ghost-pill{padding:8px 14px}
+
+/* glass card = the slide area */
+.card{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:18px;
+  padding:22px 32px 26px;
+}
+.card-strip{flex:none;display:flex;align-items:center;justify-content:flex-start}
+.stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.slide{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.slide[hidden]{display:none}
+
+/* intro slide */
+.slide-intro header{display:flex;flex-direction:column;gap:10px}
+h1{font-size:30px;line-height:1.2}
+.subtitle{font-size:15px;color:var(--muted)}
+.schema{font-size:12px;letter-spacing:.08em;color:var(--faint);font-weight:500}
+
+/* side tabs = blue segmented control, reflects the current slide's side */
+.side-tabs{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:var(--radius-pill);padding:4px;
+}
+.side-tab{
+  padding:7px 16px;border-radius:var(--radius-pill);color:var(--dim);background:none;border:none;cursor:pointer;
+  font-family:var(--font);font-size:12.5px;font-weight:600;white-space:nowrap;
+  transition:background .15s ease,color .15s ease;
+}
+.side-tab:hover{color:var(--muted)}
+.side-tab.active{background:var(--blue);color:#fff;font-weight:700}
+
+h2{font-size:20px;font-weight:700;color:var(--ivory);margin:0 0 6px}
+.build-lead{font-size:14.5px;color:var(--muted);margin:0 0 var(--sp-3)}
+.hint{font-size:14px;font-weight:700;color:var(--ivory);margin:0}
+
+/* ---------- build slides: fields left, live preview right (wide) ---------- */
+.slide-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.build-col{display:flex;flex-direction:column;min-width:0}
+.build-col > h2{margin-bottom:var(--sp-3)}
+.preview-col{gap:12px}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--sp-3)}
+.chip-btn{
+  font-family:var(--font);font-size:12.5px;font-weight:600;color:var(--blue-light);
+  background:var(--blue-tint);border:1px solid var(--blue-line);border-radius:var(--radius-pill);
+  padding:8px 14px;cursor:pointer;transition:background .15s ease,border-color .15s ease;
+}
+.chip-btn:hover{background:var(--blue-tint-2);border-color:var(--blue-line-2)}
+
+.builder{display:grid;gap:16px}
+.builder label{display:block;font-size:13px;font-weight:700;color:#EDEFF7;margin-bottom:8px}
+.builder label .opt{font-size:12px;font-weight:400;color:#8C95B8}
+.builder label .opt::before{content:'\2014\00a0'}
+.builder input{font-size:14px}
+
+.prompt-preview{
+  padding:22px;border-radius:14px;
+  background:rgba(91,118,255,0.08);border:1px solid rgba(91,118,255,0.28);
+  font-size:18px;line-height:1.6;color:var(--ivory);overflow-wrap:anywhere;
+}
+.prompt-preview.mini{font-size:15px;padding:16px 18px;line-height:1.55}
+.prompt-preview .fill{text-decoration:underline;text-decoration-color:var(--blue-light);text-underline-offset:3px}
+.prompt-preview .blank{color:var(--dim)}
+
+.final-col{display:flex;flex-direction:column;gap:16px;max-width:720px;width:100%;margin:0 auto}
+.final-col h2{margin:0}
+.preview-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.btn-copy{min-width:150px;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.btn-copy:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.24)}
+.btn-copy.copied{color:var(--ok-pale);background:var(--ok-tint);border-color:var(--ok-line)}
+
+/* ---------- fix slides: numbered move rows ---------- */
+.move-grid{display:flex;flex-direction:column;margin:0 0 var(--sp-3)}
+.move-card{
+  display:grid;grid-template-columns:30px 18px minmax(0,1fr) auto;
+  grid-template-areas:"num icon name trigger" "num icon fix trigger";
+  column-gap:14px;row-gap:3px;align-items:center;
+  padding:14px 4px;border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.move-card:last-child{border-bottom:none}
+.move-num{
+  grid-area:num;align-self:center;
+  width:30px;height:30px;border-radius:50%;background:var(--blue-tint-2);border:1px solid var(--blue-line-2);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--blue-pale);
+}
+.move-card svg{grid-area:icon;color:var(--blue-light);align-self:center}
+.move-name{grid-area:name;margin:0;font-size:15px;font-weight:700;color:var(--ivory);line-height:1.3}
+.move-fix{grid-area:fix;margin:0;font-size:14px;color:var(--dim);line-height:1.4}
+.trigger{grid-area:trigger;font-size:14px;color:var(--blue-light);text-align:right}
+
+.stop-rule{
+  display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:12px;
+  background:var(--amber-tint);border:1px solid rgba(243,171,49,0.24);color:var(--ivory);
+}
+.stop-rule svg{flex:0 0 auto;margin-top:2px;color:var(--amber);width:17px;height:17px}
+.stop-rule .label{display:block;font-size:14px;font-weight:700;color:var(--ivory);margin-bottom:2px}
+.stop-rule p{margin:0;font-size:14px;line-height:1.5;color:var(--ivory)}
+
+/* ---------- footer: Back · progress · Next ---------- */
+.deck-foot{flex:none;display:flex;align-items:center;gap:14px;padding:12px 0 14px}
+.deck-foot .saa-btn-primary,.deck-foot .saa-btn-secondary{flex:none}
+.deck-foot [hidden]{display:none}
+.btn-back.is-hidden{visibility:hidden}
+.btn-back:hover,.btn-restart:hover{background:rgba(255,255,255,0.1)}
+.btn-next:hover{filter:brightness(1.05)}
+.deck-progress{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.deck-dots{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.deck-dots span{flex:0 1 22px;min-width:6px;height:3px;border-radius:2px;background:rgba(255,255,255,0.16);transition:background .15s ease}
+.deck-dots span.is-done{background:var(--blue)}
+.deck-dots span.is-current{background:var(--blue-pale);box-shadow:0 0 0 3px rgba(91,118,255,0.24)}
+.deck-count{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--dim)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .slide-grid{grid-template-columns:1fr;gap:20px;align-items:stretch}
+}
+@media (max-width:640px){
+  .card{padding:18px 16px 20px;gap:14px}
+  .side-tabs{flex:1 1 auto;display:flex}
+  .side-tab{flex:1;text-align:center;padding:7px 10px}
+  h1{font-size:24px}
+  h2{font-size:18px}
+  .saa-eyebrow{font-size:12px;letter-spacing:.16em}
+  .slide{gap:16px}
+  .prompt-preview{padding:16px;font-size:16px}
+  .prompt-preview.mini{padding:12px 14px;font-size:14px}
+  .preview-col{gap:8px}
+  .builder{gap:12px}
+  .chip-row{margin-bottom:12px}
+  .move-card{
+    grid-template-columns:30px minmax(0,1fr);
+    grid-template-areas:"num name" "num fix" ". trigger";
+    padding:12px 2px;
+  }
+  .move-card svg{display:none}
+  .move-num{align-self:start;grid-row:1 / span 2}
+  .trigger{text-align:left;margin-top:4px}
+  .preview-actions > *{flex:1 1 auto}
+  .deck-foot{gap:10px;padding:10px 0 12px}
+  .deck-foot .saa-btn-secondary{padding:12px 16px}
+  .deck-foot .saa-btn-primary{padding:13px 20px}
+}
+@media (max-width:480px){
+  .saa-header{padding:10px 0 8px}
+  .saa-icon-btn{display:none}
+}
+@media (max-height:700px) and (max-width:640px){
+  .card{padding:14px 16px 16px;gap:12px}
+  .saa-header{padding:8px 0 6px}
+  .slide{gap:12px}
+  .build-col > h2{margin-bottom:10px}
+  .chip-row{margin-bottom:10px}
+  .builder{gap:10px}
+  .builder label{margin-bottom:6px}
+  .deck-foot{padding:8px 0 10px}
+}
+
+/* ESL upgrade (game-specific) */
+/* saa-kit.css styles reveal cards as .saa-card; the game's main card shares that class, so restore its frame. */
+main.card.saa-card{
+  position:static;min-height:0;perspective:none;transform:none;
+  background:var(--glass);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:none;
+  padding:22px 32px 26px;
+}
+main.card.saa-card:hover{transform:none;border-color:var(--line)}
+/* the current slide carries .active (script.js); hide the others even if [hidden] is lost */
+.stage > .slide:not(.active){display:none}
+.slide .saa-eyebrow{margin:0}
+.slide .builder{gap:12px}
+.slide .chip-row{margin-bottom:0}
+.slide .preview-col{display:flex;flex-direction:column;gap:8px}
+.stop-note{margin:0;padding:12px 16px;border-radius:12px;background:var(--amber-tint);border:1px solid rgba(243,171,49,0.24);color:var(--ivory);font-size:14px;line-height:1.5}
+.stop-note b{color:var(--amber)}
+@media (max-width:640px){ main.card.saa-card{padding:18px 16px 20px} }
+@media (max-height:700px) and (max-width:640px){ main.card.saa-card{padding:14px 16px 16px} }
+/* field hints were class .opt, which the shared layer styles as a quiz option; renamed to .opt-hint */
+.builder label .opt-hint{font-size:12px;font-weight:400;color:#8C95B8}
+.builder label .opt-hint::before{content:'\2014\00a0'}
+.final-col{max-width:none}
+
+/* Game 6 designer assets (Oct 2026) */
+.g6-ico{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px;margin-right:6px}
+.chip-btn{display:inline-flex;align-items:center}
+.chip-btn .g6-ico{width:18px;height:18px;margin-right:7px}
+.builder label .g6-ico{width:18px;height:18px;vertical-align:-4px}
+figure.g6-template,figure.g6-shapes,figure.g6-paste{margin:0}
+/* screen 1: live four-part template (pack components/request-template, dark) */
+.g6-template{margin-top:calc(14px / var(--z,1));padding:16px 18px;border-radius:14px;background:rgba(91,118,255,0.06);border:1px solid rgba(91,118,255,0.22)}
+.g6-template-line{font-size:16px;line-height:2.4;color:var(--ivory)}
+.g6-pill{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;padding:0 11px;line-height:32px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;background:#172552;border:1px solid #2E3B78;color:var(--ivory)}
+.g6-pill:nth-of-type(2){background:#1B2C61}
+.g6-pill:nth-of-type(3){background:#20346E}
+.g6-pill:nth-of-type(4){background:#263F7B}
+.g6-pill .g6-ico{width:18px;height:18px;margin:0;vertical-align:middle}
+.g6-example-label{margin:10px 0 4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.g6-example{font-size:14.5px;line-height:1.55;color:var(--text)}
+/* screen 3: answer shapes picture */
+.g6-shapes img{display:block;width:min(100%,300px);height:auto;border-radius:10px}
+/* screen 4: paste guide picture */
+.g6-paste{position:relative;width:min(100%,520px)}
+.g6-paste img{display:block;width:100%;height:auto;border-radius:12px}
+.g6-paste-copy{position:absolute;left:2%;top:35%;width:22.5%;height:21%;padding:0;border:0;background:transparent;border-radius:10px;cursor:pointer}
+/* screens 5-6: move icons on the reveal card fronts */
+.saa-kit .saa-front{padding-right:58px}
+.saa-kit .saa-front .g6-move{position:absolute;right:16px;top:50%;width:32px;height:32px;transform:translateY(-50%)}
+/* screen 6: stop rule icon */
+.stop-note .g6-stop{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+@media (max-height:640px){
+  .g6-template{padding:10px 14px}
+  .g6-template-line{line-height:2.1}
+  .g6-shapes img{width:min(100%,240px)}
+  .g6-paste{width:min(100%,420px)}
+}
+@media (max-width:640px){
+  .g6-template{padding:12px}
+  .g6-template-line{font-size:14px}
+  .g6-pill{font-size:13px;line-height:28px;padding:0 9px}
+  .g6-shapes img{width:min(100%,240px)}
+  .g6-paste{width:min(100%,250px)}
+}
+
+/* QA fixes (Oct 2026) */
+/* Build gates: the message shows when Next is pressed too early */
+.ga-gate{display:block;margin:0;min-height:0;color:#FFB3B3;font-size:15px;font-weight:600;line-height:1.45}
+.ga-gate:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;pointer-events:none}
+.ga-gate.ga-shake,.g6-copy-msg.ga-shake{animation:saaShake .35s} /* not .saa-shake: a nudge, not a wrong answer (no wrong sound) */
+.g6-copy-msg{margin:8px 0 0;color:#FFB3B3;font-size:15px;font-weight:600;line-height:1.45}
+.g6-copy-msg:empty{display:none}
+.g6-done{margin:12px 0 0;color:#7FE5B8;font-size:16px;font-weight:600;line-height:1.45}
+.g6-done[hidden]{display:none}
+input:focus-visible,input:focus{outline:2px solid #FFC168;outline-offset:2px}
+@media (max-width:640px){
+  .side-tab{min-height:44px}
+  .chip-btn{min-height:44px}
+  /* screen 4: on phones show only the tools part of the paste guide, as wide as the card, so its words can be read */
+  .g6-paste{width:100%;aspect-ratio:2.55;overflow:hidden;border-radius:12px}
+  .g6-paste img{width:149.5%;max-width:none;margin:-1.9% 0 0 -46.7%;border-radius:0}
+  .g6-paste-copy{display:none}
+}
+
+/* ===== MC2 · S01 · CARD01 additions ===== */
+.mc2-two{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.mc2-two li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--text);
+  background:var(--glass-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mc2-two b{color:var(--ivory)}
+.mc2-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%;
+  border:1.75px solid var(--blue-light);color:var(--blue-pale);font-size:13px;font-weight:700}
+.mc2-fig{margin:0}
+.mc2-fig img{display:block;width:100%;max-width:520px;height:auto;max-height:calc(26vh / var(--z,1));object-fit:contain;object-position:left top}
+.mc2-ico{width:26px;height:26px;flex:0 0 26px;display:block}
+.saa-kit .saa-front .mc2-ico{margin-bottom:2px}
+.saa-kit.mc2-tall .saa-cards{grid-template-columns:1fr}
+.saa-kit.mc2-tall .saa-card{min-height:clamp(78px,13vh,100px)}
+.saa-start .mc2-start-hero{display:block;width:auto;height:clamp(80px,26vh,260px);max-width:86vw;object-fit:contain}
+.mc2-choices{display:grid;gap:10px;margin:0}
+.mc2-choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ivory);cursor:pointer;
+  background:var(--glass-2);border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;min-height:60px;transition:background .15s,border-color .15s}
+.mc2-choice:hover{background:var(--blue-tint);border-color:var(--blue-line)}
+.mc2-choice:focus-visible,.mc2-yn button:focus-visible{outline:2px solid var(--blue-light);outline-offset:2px}
+.mc2-choice .mc2-ico{width:32px;height:32px;flex-basis:32px}
+.mc2-choice b{display:block;font-size:16px;font-weight:700}
+.mc2-choice small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.mc2-choice.selected{background:var(--blue-tint-2);border-color:var(--blue-line-2);box-shadow:0 0 0 1px var(--blue-line-2) inset}
+.mc2-choice.selected::after{content:"\2713";margin-left:auto;color:var(--blue-pale);font-weight:700;font-size:18px}
+.mc2-qs{display:grid;gap:8px}
+.mc2-q{display:flex;align-items:center;gap:12px;background:var(--glass-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.mc2-q-t{flex:1;font-size:14px;line-height:1.4;color:var(--text)}
+.mc2-q-t b{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-pale);margin-bottom:2px}
+.mc2-yn{display:inline-flex;gap:6px;flex:none}
+.mc2-yn button{font:inherit;font-size:14px;font-weight:700;color:var(--text-2);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
+.mc2-yn button:hover{border-color:var(--blue-line);background:var(--blue-tint)}
+.mc2-yn button.selected{background:var(--blue-tint-2);border-color:var(--blue-line-2);color:var(--ivory)}
+.mc2-yn button.selected::before{content:"\2713\00a0"}
+.mc2-verdict{margin:0;color:var(--ok-pale);font-size:15px;font-weight:600;line-height:1.45;min-height:0}
+.mc2-verdict:empty{display:none}
+.mc2-prompts{display:grid;gap:10px}
+.mc2-prompt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--glass-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.mc2-ptag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-pale);border:1px solid var(--blue-line);border-radius:999px;padding:3px 10px}
+.mc2-ptext{margin:0;font-size:14px;line-height:1.45;color:var(--ivory)}
+.mc2-prompt .btn-copy{min-width:96px}
+.btn-copy.copied{color:var(--ok-pale);background:var(--ok-tint);border-color:var(--ok-line)}
+.mc2-copy-msg{margin:6px 0 0;color:#FFB3B3;font-size:15px;font-weight:600}
+.mc2-copy-msg:empty{display:none}
+.mc2-copy-msg.ga-shake{animation:saaShake .35s}
+.mc2-card{background:var(--blue-tint);border:1px solid var(--blue-line);border-radius:16px;padding:12px 16px}
+.mc2-card-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-pale)}
+.mc2-sum{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14px;line-height:1.4}
+.mc2-sum dt{color:var(--muted);font-weight:600}
+.mc2-sum dd{margin:0;color:var(--ivory);font-weight:600;overflow-wrap:anywhere}
+.mc2-fields{display:grid;gap:6px}
+.mc2-fields label{font-size:13px;font-weight:700;color:#EDEFF7}
+.mc2-fields input{width:100%;font:inherit;font-size:15px;color:var(--text-2);background:var(--glass-2);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;min-height:44px}
+.mc2-fields input:focus{outline:2px solid var(--blue-light);outline-offset:1px}
+.ga-gate{display:block;margin:0;min-height:0;color:#FFB3B3;font-size:15px;font-weight:600;line-height:1.45}
+.ga-gate:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;pointer-events:none}
+.ga-gate.ga-shake{animation:saaShake .35s}
+@media (max-width:640px){
+  .mc2-q{flex-wrap:wrap}.mc2-q-t{flex-basis:calc(100% - 50px)}.mc2-yn{margin-left:38px}
+  .mc2-prompt{grid-template-columns:1fr auto}.mc2-ptag{grid-column:1 / -1;justify-self:start}
+}

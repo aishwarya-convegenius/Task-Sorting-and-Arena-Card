@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="schema" content="AAI-E-MC2-S01-CARD01">
+<meta name="mapped-pc" content="PC 1.1 to 1.4, PC 2.1 to 2.5">
+<title>Task Sorting and Arena Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="saa-upgrade.css">
+<link rel="stylesheet" href="saa-kit.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="saa-header">
+    <div class="saa-brand">
+      <img src="assets/logo-mark.webp" alt="">
+      <span>SWIFT&nbsp;AI&nbsp;ACADEMY</span>
+    </div>
+  </div>
+
+  <main class="card saa-card">
+
+    <!-- persistent strip: which side of the card the current slide belongs to -->
+    <div class="card-strip">
+      <div class="side-tabs" role="tablist" aria-label="Card side">
+        <button type="button" class="side-tab active" role="tab" aria-selected="true" data-tab="1">Side 1 &middot; Sort</button>
+        <button type="button" class="side-tab" role="tab" aria-selected="false" data-tab="2">Side 2 &middot; Arena</button>
+      </div>
+    </div>
+
+    <div class="stage">
+
+      <!-- ============ SIDE 1 — sort the task ============ -->
+
+      <!-- Slide 1 — intro -->
+      <section class="slide slide-intro active" data-side="1" aria-label="Task Sorting and Arena Card">
+        <header>
+          <div class="saa-eyebrow">Prompt Card &middot; 0.5 hrs &middot; Theory</div>
+          <h1>Task Sorting and Arena Card</h1>
+          <p class="subtitle">Sort a task by the cost of a mistake. Then choose one arena to practise in.</p>
+          <span class="schema">AAI-E-MC2-S01-CARD01 &middot; PC 1.1 to 1.4, PC 2.1 to 2.5</span>
+        </header>
+        <hr class="saa-divider">
+        <div>
+          <h2>One card, two sides.</h2>
+          <ol class="mc2-two">
+            <li><span class="mc2-n">1</span><span><b>Side 1 &middot; Sort.</b> Put tasks into 3 columns: may help, help with close checking, do not delegate.</span></li>
+            <li><span class="mc2-n">2</span><span><b>Side 2 &middot; Arena.</b> Answer 4 prompts. Then choose one arena and keep your card.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Slide 2 — the 3 columns + error-cost ladder -->
+      <section class="slide" data-side="1" hidden aria-label="The three columns">
+        <div class="saa-eyebrow">Sort &middot; Part 1</div>
+        <h2>The cost of a mistake sets the column.</h2>
+        <p class="build-lead">Confidence is not verification. An answer that sounds sure is not yet a checked answer.</p>
+        <p class="do saa-do"><b class="saa-do-label">Your task.</b> Tap each column to read what it means.</p>
+        <figure class="mc2-fig"><img src="assets/diagram-cost-ladder.svg" alt="Error-cost ladder. Step 1, a small slip in a draft: may help. Step 2, a wrong fact people rely on: help, with close checking. Step 3, harm to a person or money: do not delegate."></figure>
+        <div class="saa-kit mc2-tall" data-kit="reveal" data-required>
+          <div class="saa-cards">
+            <button class="saa-card" type="button"><span class="saa-front"><img class="mc2-ico" src="assets/icons/level-1.svg" alt="" aria-hidden="true">Column 1: May help</span><span class="saa-back">A mistake is small and easy to fix. Use the AI tool, then check once.</span></button>
+            <button class="saa-card" type="button"><span class="saa-front"><img class="mc2-ico" src="assets/icons/level-2.svg" alt="" aria-hidden="true">Column 2: Help, with close checking</span><span class="saa-back">People will rely on it. Check every fact against a true source.</span></button>
+            <button class="saa-card" type="button"><span class="saa-front"><img class="mc2-ico" src="assets/icons/level-3.svg" alt="" aria-hidden="true">Column 3: Do not delegate</span><span class="saa-back">A mistake can hurt a person or money. A real person and the real source decide.</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3 — sort 6 tasks (2 per arena) -->
+      <section class="slide" data-side="1" hidden aria-label="Sort six tasks">
+        <div class="saa-eyebrow">Sort &middot; Part 2</div>
+        <h2>Sort 6 tasks into the 3 columns.</h2>
+        <p class="build-lead">There are 2 tasks from each arena. All names and details are made up.</p>
+        <p class="do saa-do"><b class="saa-do-label">Your task.</b> Tap a task, then tap its column.</p>
+        <div class="saa-kit" data-kit="sort" data-required data-shuffle data-done-text="All sorted. The cost of a mistake decides the column.">
+          <div class="saa-pool">
+            <button class="saa-chip" type="button" data-bin="a" data-why="Yes. A materials list is easy to check and fix.">Work: list materials for a made-up job</button>
+            <button class="saa-chip" type="button" data-bin="a" data-why="Yes. A revision plan is easy to compare with your syllabus.">Study: plan revision from a syllabus</button>
+            <button class="saa-chip" type="button" data-bin="b" data-why="Yes. Your notes are the source. Check every fact in the summary.">Study: summarise your project notes</button>
+            <button class="saa-chip" type="button" data-bin="b" data-why="Yes. Others will rely on the facts. Check each one against the notice.">Life: summarise a made-up notice</button>
+            <button class="saa-chip" type="button" data-bin="c" data-why="Yes. Safety settings come from the approved manual and your instructor.">Work: choose a safe setting for a machine</button>
+            <button class="saa-chip" type="button" data-bin="c" data-why="Yes. Only the real office and the real notice can say if you qualify.">Life: decide if you qualify for a scheme</button>
+          </div>
+          <div class="saa-bins">
+            <div class="saa-bin" data-bin="a" data-label="1 &middot; May help"></div>
+            <div class="saa-bin" data-bin="b" data-label="2 &middot; Help, with close checking"></div>
+            <div class="saa-bin" data-bin="c" data-label="3 &middot; Do not delegate"></div>
+          </div>
+          <p class="saa-k-why"></p>
+        </div>
+      </section>
+
+      <!-- Slide 4 — confidence is not verification -->
+      <section class="slide" data-side="1" hidden aria-label="Confidence is not verification">
+        <div class="saa-eyebrow">Sort &middot; Part 3</div>
+        <h2>Sounding sure is not the same as being checked.</h2>
+        <p class="build-lead">An AI tool can sound very sure and still be wrong. Only a check against a true source makes an answer safe to use.</p>
+        <p class="do saa-do"><b class="saa-do-label">Your task.</b> Stamp each line: Not checked, or Checked.</p>
+        <div class="saa-kit" data-kit="stamp" data-required data-stamps="Not checked|Checked" data-done-text="All stamped. Only a check against a true source counts.">
+          <div class="saa-row" data-ans="0" data-why="Not checked. A sure tone proves nothing." data-hint="Think again. Is a tone a check?">The AI sounds very sure.</div>
+          <div class="saa-row" data-ans="0" data-why="Not checked. A neat answer can still hold a wrong fact." data-hint="Think again. Is a neat look a check?">The answer is long and neat.</div>
+          <div class="saa-row" data-ans="1" data-why="Checked. You matched the facts to a true source." data-hint="Think again. You compared with a source.">I matched each fact to my notes.</div>
+          <div class="saa-row" data-ans="0" data-why="Not checked. A friendly tone is not a source." data-hint="Think again. Is a friendly tone a check?">The AI uses a friendly tone.</div>
+        </div>
+      </section>
+
+      <!-- ============ SIDE 2 — choose the arena ============ -->
+
+      <!-- Slide 5 — choose an arena -->
+      <section class="slide" data-side="2" hidden aria-label="Choose an arena">
+        <div class="saa-eyebrow">Arena &middot; Part 1</div>
+        <h2>Pick the arena you want to test.</h2>
+        <p class="build-lead">An arena is one area where you will use AI again and again. All 3 arenas are equal.</p>
+        <p class="do saa-do"><b class="saa-do-label">Your task.</b> Tap one arena.</p>
+        <div class="mc2-choices" role="radiogroup" aria-label="Your arena">
+          <button type="button" class="mc2-choice" role="radio" aria-checked="false" data-arena="Work or trade"><img class="mc2-ico" src="assets/icons/arena-work.svg" alt="" aria-hidden="true"><span><b>Work or trade</b><small>Example: a made-up job-card note</small></span></button>
+          <button type="button" class="mc2-choice" role="radio" aria-checked="false" data-arena="Study"><img class="mc2-ico" src="assets/icons/arena-study.svg" alt="" aria-hidden="true"><span><b>Study</b><small>Example: a revision plan from a syllabus</small></span></button>
+          <button type="button" class="mc2-choice" role="radio" aria-checked="false" data-arena="Life admin"><img class="mc2-ico" src="assets/icons/arena-life.svg" alt="" aria-hidden="true"><span><b>Life admin</b><small>Example: a checklist for a made-up form</small></span></button>
+        </div>
+        <p class="ga-gate saa-k-why" data-saa-locked data-gate="arena" data-msg="Tap one arena first." aria-live="polite"></p>
+      </section>
+
+      <!-- Slide 6 — 4 arena prompts -->
+      <section class="slide" data-side="2" hidden aria-label="Four arena prompts">
+        <div class="saa-eyebrow">Arena &middot; Part 2</div>
+        <h2>Ask 4 questions about your arena.</h2>
+        <p class="build-lead">Your arena: <strong class="mc2-arena-name">not chosen yet</strong>. A good arena says Yes to most of these.</p>
+        <p class="do saa-do"><b class="saa-do-label">Your task.</b> Tap Yes or Not yet for each question.</p>
+        <div class="mc2-qs">
+          <div class="mc2-q" data-q="recur" data-label="Recurrence"><img class="mc2-ico" src="assets/icons/q-repeat.svg" alt="" aria-hidden="true"><span class="mc2-q-t"><b>Recurrence</b>Will I do tasks like this again and again?</span><span class="mc2-yn" role="group" aria-label="Recurrence"><button type="button" data-v="Yes">Yes</button><button type="button" data-v="Not yet">Not yet</button></span></div>
+          <div class="mc2-q" data-q="source" data-label="Sources"><img class="mc2-ico" src="assets/icons/q-source.svg" alt="" aria-hidden="true"><span class="mc2-q-t"><b>Sources</b>Do I have a true source to check against?</span><span class="mc2-yn" role="group" aria-label="Sources"><button type="button" data-v="Yes">Yes</button><button type="button" data-v="Not yet">Not yet</button></span></div>
+          <div class="mc2-q" data-q="useful" data-label="Usefulness"><img class="mc2-ico" src="assets/icons/q-useful.svg" alt="" aria-hidden="true"><span class="mc2-q-t"><b>Usefulness</b>Would AI save me real time here?</span><span class="mc2-yn" role="group" aria-label="Usefulness"><button type="button" data-v="Yes">Yes</button><button type="button" data-v="Not yet">Not yet</button></span></div>
+          <div class="mc2-q" data-q="safe" data-label="Safe practice"><img class="mc2-ico" src="assets/icons/q-safe.svg" alt="" aria-hidden="true"><span class="mc2-q-t"><b>Safe practice</b>Can I practise with made-up details?</span><span class="mc2-yn" role="group" aria-label="Safe practice"><button type="button" data-v="Yes">Yes</button><button type="button" data-v="Not yet">Not yet</button></span></div>
+        </div>
+        <p class="mc2-verdict saa-k-why" id="mc2-verdict" aria-live="polite"></p>
+        <p class="ga-gate saa-k-why" data-saa-locked data-gate="answers" data-msg="Answer all 4 questions first." aria-live="polite"></p>
+      </section>
+
+      <!-- Slide 7 — safe prompts to copy -->
+      <section class="slide" data-side="2" hidden aria-label="Safe prompts to copy">
+        <div class="saa-eyebrow">Arena &middot; Part 3</div>
+        <h2>Try these short, safe prompts.</h2>
+        <p class="build-lead">Use made-up details only. Never type real private details. Check every answer before you use it.</p>
+        <p class="do saa-do"><b class="saa-do-label">Your task.</b> Copy one prompt and try it in an approved AI tool.</p>
+        <div class="mc2-prompts">
+          <div class="mc2-prompt"><span class="mc2-ptag">Start</span><p class="mc2-ptext" id="mc2-p1"></p><button type="button" class="btn-copy saa-btn-secondary" data-copy="mc2-p1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="cp-l">Copy</span></button></div>
+          <div class="mc2-prompt"><span class="mc2-ptag">Split</span><p class="mc2-ptext" id="mc2-p2">Break this task into steps. Show the input and the output for each step.</p><button type="button" class="btn-copy saa-btn-secondary" data-copy="mc2-p2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="cp-l">Copy</span></button></div>
+          <div class="mc2-prompt"><span class="mc2-ptag">Check</span><p class="mc2-ptext" id="mc2-p3">What might be wrong in your answer? List each point I should check.</p><button type="button" class="btn-copy saa-btn-secondary" data-copy="mc2-p3"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="cp-l">Copy</span></button></div>
+        </div>
+        <p class="mc2-copy-msg saa-k-why" id="mc2-copy-msg" aria-live="polite"></p>
+      </section>
+
+      <!-- Slide 8 — your arena card (the output that drives the unit) -->
+      <section class="slide" data-side="2" hidden aria-label="Your arena card">
+        <div class="saa-eyebrow">Arena &middot; Your card</div>
+        <h2>Finish your arena card.</h2>
+        <p class="build-lead">This card is your choice for the rest of the unit. Write your first small task and one decision that stays with you.</p>
+        <p class="do saa-do"><b class="saa-do-label">Your task.</b> Fill in the 2 lines, then tap Copy my card.</p>
+        <div class="mc2-card" id="mc2-card" aria-live="polite">
+          <p class="mc2-card-h">My arena card</p>
+          <dl class="mc2-sum" id="mc2-sum"></dl>
+        </div>
+        <div class="mc2-fields">
+          <label for="mc2-task">My first small task</label>
+          <input type="text" id="mc2-task" maxlength="160" placeholder="Example: list the materials for a made-up job">
+          <label for="mc2-keep">A decision I keep for myself</label>
+          <input type="text" id="mc2-keep" maxlength="160" placeholder="Example: what is safe, and what is true">
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn-copy saa-btn-secondary" id="mc2-copy-card"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="cp-l">Copy my card</span></button>
+        </div>
+        <p class="mc2-copy-msg saa-k-why" id="mc2-card-msg" aria-live="polite"></p>
+        <p class="ga-gate saa-k-why" data-saa-locked data-gate="card" data-msg="Fill in both lines first. Use at least 3 words in each." aria-live="polite"></p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- footer: progress + Back / Next -->
+  <footer class="deck-foot">
+    <button type="button" class="btn-back saa-btn-secondary" id="deck-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Back
+    </button>
+    <div class="deck-progress">
+      <div class="deck-dots" id="deck-dots" aria-hidden="true"></div>
+      <span class="deck-count" id="deck-count" aria-live="polite">1 / 8</span>
+    </div>
+    <button type="button" class="btn-next saa-btn-primary" id="deck-next">
+      <span class="btn-label">Next</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
+    <button type="button" class="btn-restart saa-btn-secondary" id="deck-restart" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+      Start again
+    </button>
+  </footer>
+
+</div>
+<script src="script.js"></script>
+<script src="saa-upgrade.js"></script>
+<script src="saa-kit.js"></script>
+</body>
+</html>
